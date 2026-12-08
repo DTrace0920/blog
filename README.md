@@ -1,6 +1,6 @@
 # DTrace · 技术笔记
 
-个人技术博客，用 [Astro](https://astro.build) 静态生成，托管在 Cloudflare Pages。
+个人技术博客，用 [Astro](https://astro.build) 静态生成，托管在 Cloudflare Workers（Static Assets）。
 
 ## 本地开发
 
@@ -36,19 +36,21 @@ draft: false
 
 文件名就是 URL：`src/content/posts/2026-12-09-duckdb-warehouse.md` → `/posts/2026-12-09-duckdb-warehouse/`。
 
-## 部署到 Cloudflare Pages
+## 部署（Cloudflare Workers · Static Assets）
+
+线上地址：<https://dtrace-blog.szq153775493.workers.dev>
 
 1. 把本仓库推到 GitHub（`DTrace0920/blog`，Public）。
-2. 打开 <https://dash.cloudflare.com> → **Workers & Pages** → **Create** → **Pages** → **Connect to Git**，选中 `blog`。
+2. 打开 <https://dash.cloudflare.com> → **Workers & Pages** → **Create** → **Workers** → **Import a repository**（Workers Builds），选中 `blog`。
 3. 构建设置：
-   - Framework preset：**Astro**
    - Build command：`npm run build`
-   - Build output directory：`dist`
+   - Deploy command：`npx wrangler deploy`，并在 `wrangler.toml` 里声明 `[assets] directory = "./dist"`；不想用 wrangler 就在 Workers 面板里把静态资源目录直接指到 `dist`
    - 环境变量：`NODE_VERSION = 20`
-4. 保存并部署，得到 `https://<project>.pages.dev`。
-5. **重要**：把 `astro.config.mjs` 里的 `site` 和本文件里的地址改成你的真实域名，再推一次——否则 sitemap 和 RSS 里的链接是错的。
+4. 首次部署后得到 `https://<worker-name>.<account>.workers.dev`。
+5. 把 `astro.config.mjs` 的 `site` 改成真实域名并推一次，否则 sitemap / RSS 里的链接是错的。
+6. 之后每次 push 到 `main` 都会自动重建（约 2 分钟）。
 
-绑定自定义域名：Pages 项目 → **Custom domains** → 添加域名，按提示改 DNS（CNAME 到 `<project>.pages.dev`）。
+本机若直连 `github.com` 或 `*.workers.dev` 失败、而浏览器正常：系统代理在生效，但 curl/git 默认不走，需要 `HTTPS_PROXY=http://127.0.0.1:12000`。
 
 ## 目录结构
 
