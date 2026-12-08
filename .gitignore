@@ -1,0 +1,25 @@
+# build output
+dist/
+.astro/
+
+# dependencies
+node_modules/
+
+# logs and local env
+*.log
+.env
+.env.*
+!.env.example
+
+# editor / OS
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# local npm cache (used when the global cache dir is not writable)
+.npm-cache/
+
+# local drafts and scratch
+_drafts/
+*.tmp

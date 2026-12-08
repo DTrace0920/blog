@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('posts', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+
+const fmt = (d: Date) => d.toISOString().slice(0, 10);
+---
+
+<Base title="DTrace · 技术笔记">
+  <p class="intro">
+    记录我在数据仓库、DuckDB、AI Agent 和「怎么把成本算清楚」上的实践。多数文章来自真实项目里的一个具体坑，
+    而不是教程的复述。
+  </p>
+
+  <ul class="post-list">
+    {
+      posts.map((post) => (
+        <li>
+          <div class="date">{fmt(post.data.pubDate)}</div>
+          <h2>
+            <a href={`/posts/${post.slug}/`}>{post.data.title}</a>
+          </h2>
+          <p>{post.data.description}</p>
+          {post.data.tags.length > 0 && (
+            <div class="tags">
+              {post.data.tags.map((tag) => (
+                <span class="tag">{tag}</span>
+              ))}
+            </div>
+          )}
+        </li>
+      ))
+    }
+  </ul>
+</Base>

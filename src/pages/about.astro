@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="关于 · DTrace">
+  <h1>关于</h1>
+
+  <p>
+    我是 DTrace，计算机专业在读学生。这里放我做完一个东西之后写下来的东西——数据是怎么建模的、
+    哪里算错了、为什么最后没用某个看起来更高级的方案。
+  </p>
+
+  <h2>我在做什么</h2>
+  <ul>
+    <li>给一个自建的 QQ AI Agent 做可观测性：把 token 账本、工具调用、行为日志落成四层数仓，用 DuckDB 算成本和失败率。</li>
+    <li>研究 Agent 的上下文成本：缓存命中率、上下文增长曲线、什么时候该换会话。</li>
+    <li>用 SQL 和 Python 把「看起来还行」变成「有数字撑着的结论」。</li>
+  </ul>
+
+  <h2>我在意的事</h2>
+  <ul>
+    <li><strong>先量化再优化。</strong>没有基线就没有优化，感觉不算证据。</li>
+    <li><strong>边界即功能。</strong>能明确说「这里不支持、为什么」的系统，比什么都能试的系统可靠。</li>
+    <li><strong>小工具要读得清。</strong>几十行能跑通的，不写几百行。</li>
+  </ul>
+
+  <h2>联系</h2>
+  <p>
+    GitHub：<a href="https://github.com/DTrace0920" rel="noopener">github.com/DTrace0920</a><br />
+    这个站是静态的，没有评论框；有想法欢迎在仓库里开 issue。
+  </p>
+</Base>

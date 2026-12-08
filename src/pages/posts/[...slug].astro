@@ -1,0 +1,47 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('posts', ({ data }) => !data.draft);
+  return posts.map((post) => ({
+    params: { slug: post.slug },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const fmt = (d: Date) => d.toISOString().slice(0, 10);
+---
+
+<Base title={post.data.title} description={post.data.description} article>
+  <article>
+    <header class="post-head">
+      <h1>{post.data.title}</h1>
+      <div class="meta">
+        <time datetime={post.data.pubDate.toISOString()}>{fmt(post.data.pubDate)}</time>
+        {
+          post.data.updatedDate && (
+            <span> · 更新于 {fmt(post.data.updatedDate)}</span>
+          )
+        }
+      </div>
+      {post.data.descriptionEn && <div class="en">{post.data.descriptionEn}</div>}
+      <p class="lead">{post.data.description}</p>
+      {post.data.tags.length > 0 && (
+        <div class="tags">
+          {post.data.tags.map((tag) => (
+            <span class="tag">{tag}</span>
+          ))}
+        </div>
+      )}
+    </header>
+
+    <Content />
+
+    <p style="margin-top:3rem">
+      <a href="/">← 回到文章列表</a>
+    </p>
+  </article>
+</Base>
