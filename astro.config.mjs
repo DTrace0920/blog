@@ -2,9 +2,9 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
-// 部署到 Cloudflare Pages 后，把这里和 README 里的站点地址换成你的真实域名
+// 站点地址：Cloudflare Workers（Static Assets）托管
 export default defineConfig({
-  site: 'https://dtrace-blog.pages.dev',
+  site: 'https://dtrace-blog.szq153775493.workers.dev',
   trailingSlash: 'ignore',
   integrations: [sitemap()],
   markdown: {
